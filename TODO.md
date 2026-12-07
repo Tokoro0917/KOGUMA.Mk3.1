@@ -35,6 +35,17 @@ KOGUMA.MkIIl の学生大会（2026-11-21〜22）までは、作者の実機の�
 
 ### 取り込む
 
+- [ ] **（不具合の直し。いちばん先に）ToraNeko.Mk3 のレビューで見つかった不具合**（ToraNeko.Mk3 `9e06ced`・`ef51e82`・`9dc7c3a`・`e6d445b`）。KOGUMA.Mk3.1 は ToraNeko.Mk3 の `ecd8e10` をもとにしているので、**同じ不具合がある**（2026-12-08 にコードで確かめた）
+  - `ctrl/trajectory.c`：動きを始めるあいだ・`trajectory_add_distance()` のあいだ、割り込みを止める（`drv/irq.c/.h` を足す）。止めないと、スラロームを始めるときに「種類はスラローム、速さは前の直進の速さ」を 1 周期だけ読み、大きく回す目標になる（KOGUMA は吸引のスラロームが 1640deg/s と速いので、ToraNeko より危ない）。減速の残りが負のときに平方根の中を負にしない
+  - `drv/timebase.c`：`timebase_wait_ms()` を SysTick の数で待つ（`HAL_Delay()` は 1ms 足すので、1ms ごとに 1000 回測るところ〈センサ値の記録 モード5 No.2・ノイズのテスト No.8〉が、1 秒のはずが約 2 秒かかる）
+  - `sys/flash.c`：Flash を消す前に制御周期を止め、壁センサの測定が終わる（LED が消える）のを待つ。消しているあいだ（1〜2 秒）は CPU が止まるので、測定の途中だと壁センサの LED が点いたままになる（KOGUMA Mk3 の基板は定電流 IC NJU6080 なので電流は決まっているが、ずっと点けるつくりではない）
+  - `drv/encoder.c`・`drv/imu.c`：SPI のやり取りに失敗したら、受け取った 0 を使わない（エンコーダは回った量が最大で半回転飛ぶ）
+  - `ctrl/run.c`：フェイルセーフで止まったあとは、前壁合わせ・制御の始め直しをしない（`align_if_front_wall()` など。止めたわけが消える）
+  - `sys/ui.c`：スタート待ちで、前に壁があって手と読んだときも、スイッチを押して離せば進めるようにする（今は機体を持ち上げるまで止まったまま）
+  - `sys/turn_test.c` の「組を選ぶ前にターンの速さを読む」不具合は、KOGUMA.Mk3.1 では組を選んでから読んでいるので、ない
+  - test_trajectory・test_flash などに、ToraNeko と同じテストを足す。ビルドと PC テストを通す
+- [ ] ジャイロの倍率の補正（モード6 の空いている番号。手で 10 回転させて測り、`config/robot_params.h` の GYRO_SCALE に入れる。ToraNeko.Mk3 `9eb749d`、もとは KOGUMA-Mk4）→ `drv/imu.c`・`sys/adjust.c`・`sys/mode.c`・README・MODES.md・test_mode。ステップ4（IMU）の実機の確かめで使える
+- [ ] 大回り・斜めのターンを始めるときに、目標の向きの迷路の向き（45° ごと）からのずれを曲がる角度から引く（5° まで。走行ログに左右のタイヤの速さ v_L・v_R も足す。ToraNeko.Mk3 `06569d5`、もとは KOGUMA-Mk4。ToraNeko は大会でターンが続くところで柱に当たった）→ `ctrl/run.c` の `fast_turn()`、`ctrl/control.c`、`config/turn_params.h`、`sys/log.c`。下の「目標の向き」（`723baee`）を先に入れてから
 - [ ] 2026-11-08 の基準より前の変更は、移植のときに最新のコードを持ってくるので、ここには書かない（[docs/reference_sync.md](docs/reference_sync.md) の 2026-11-08 の記録に、最初から入れるものを並べた）
 - [ ] 探索でスタートに戻ったら、前壁合わせをしつつ北を向き、お尻を後ろの壁に当ててから迷路を保存する（ToraNeko.Mk3 `16e912f`・`66381ae`。作者の案）→ `sys/explore.c`（`finish_done()` をスタート用の `finish_at_start()` に分ける）、`sys/mode.c`（`shortest_after_search()` の向きを変える・下がるを消す）、`test/test_maze.c`。KOGUMA.Mk3.1 には、もう `run_search_turn_back_at_center()`・`run_search_back_to_start_wall()` がある（今はモード0 No.8〜11 で最短走行の前だけ使う）ので、呼ぶ場所を探索の終わりに移すだけ。下がり方：ToraNeko は電圧をかける形をやめて、KOGUMA.Mk3.1 と同じ「後ろへの直進（速さの制御）」に変えた（`675875e`。電圧だと左右の摩擦の違いで片方のタイヤしか回らなかった）。KOGUMA.Mk3.1 の今の形のまま、ToraNeko と同じく、壁まで（START_OFFSET_MM）より 3mm 多く下がるように頼み（押し当てる）、0.2 秒待ってから止める（`ctrl/run.c` の `run_search_back_to_start_wall()`、`config/run_params.h` に BACK_TO_WALL_*。速さは 100 → 50mm/s）
 - [ ] 最短走行は、ゴールに入ってからもう 1 区画進んで、ゴールの 2 つ目の区画のまん中で止まる（ToraNeko.Mk3 `47d1187`。作者の案）→ `sys/shortest.c`（`extend_into_goal()` を足す）、`test/test_maze.c` の [10]。ターンでゴールに入っても止まるところがまん中になるので、`shortest_get_end_overshoot_mm()` と `run_search_turn_back_at_center()` の進む距離（モード0 No.11 の帰り）がいらなくなり、簡単になる。ToraNeko は、さらに、最短走行がゴールで止まったら、前壁合わせをしながら入ってきた向きを向き、止まった位置・向きを覚えるようにした（`ea94178`・`4944c99`。`sys/shortest.c` の `turn_back_at_goal()`、`shortest_end_pose_t`）。KOGUMA.Mk3.1 ではモード0 No.11 の帰り（`sys/mode.c` の `return_from_goal()`）が同じことをしているので、合わせて `sys/shortest.c` に移すとよい

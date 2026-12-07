@@ -8,8 +8,8 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 
 | リポジトリ | ブランチ | 最後に見たコミット | その日付 |
 |---|---|---|---|
-| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `90f1b71` | 2026-12-07 |
-| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `e5c32bc` | 2026-12-07 |
+| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `90f1b71` | 2026-12-08 |
+| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `2df3615` | 2026-12-08 |
 
 ## 確かめ方（毎朝の手順）
 
@@ -33,6 +33,16 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 ## 記録
 
 新しい日を上に足す。
+
+### 2026-12-08
+
+- KOGUMA.MkIIl：変更なし（`90f1b71` のまま）
+- ToraNeko.Mk3 `e5c32bc..2df3615`（8 コミットとマージ）
+  - **取り込む**
+    - `9e06ced`・`ef51e82`・`9dc7c3a`・`e6d445b`：コードのレビューで見つかった不具合の直し。KOGUMA.Mk3.1 にも同じ不具合がある（軌道を書くあいだの割り込み、`timebase_wait_ms()` が 1ms 長い、Flash を消すときの壁センサの LED、SPI の失敗、フェイルセーフのあとの前壁合わせ、スタート待ち）。**いちばん先に入れる**
+    - `9eb749d`：ジャイロの倍率の補正（手で 10 回転）
+    - `06569d5`：ターンを始めるときに、迷路の向きからのずれを曲がる角度から引く（`723baee` の「目標の向き」のあと）
+  - **関係ない**：`3624b51`（迷路のコメント）、`a230547`（ToraNeko の速さと電流の見込みのメモ）
 
 ### 2026-12-07
 
