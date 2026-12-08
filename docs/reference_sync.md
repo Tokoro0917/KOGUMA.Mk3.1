@@ -8,8 +8,8 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 
 | リポジトリ | ブランチ | 最後に見たコミット | その日付 |
 |---|---|---|---|
-| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `90f1b71` | 2026-12-08 |
-| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `2df3615` | 2026-12-08 |
+| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `90f1b71` | 2026-12-09 |
+| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `38d0aba` | 2026-12-09 |
 
 ## 確かめ方（毎朝の手順）
 
@@ -33,6 +33,15 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 ## 記録
 
 新しい日を上に足す。
+
+### 2026-12-09
+
+- KOGUMA.MkIIl：変更なし（`90f1b71` のまま）
+- ToraNeko.Mk3 `2df3615..38d0aba`（10 コミットとマージ。ToraNeko の実機でターンを合わせ直した日）
+  - **取り込む**：`19bc175` ジャイロの倍率の補正で、左右のタイヤの距離とトレッド幅も出す（12-08 に足した「ジャイロの倍率の補正」に書き足した）
+  - **様子を見る**：`a6ef501`・`7df4f0b` ターンを滑りの式でまとめて合わせる（モード3 No.10〜12、`tools/turn_fit.py`）
+  - **関係ない**（ToraNeko の機体の値とログ）：`3c76bfe` ジャイロの倍率 1.00397、`c65fd68`・`7195e50`・`2276c3e` 組 1 のターンの足す分、`bbcb214`・`c8305b3`・`97398ff` ログ
+  - メモ：ToraNeko は向きの制御を変えたあと、前に合わせたターンの値が合わなくなった（`c65fd68`）。KOGUMA.Mk3.1 は「目標の向き」を、ターンを実機で合わせるより前に入れる（TODO.md に書いた）
 
 ### 2026-12-08
 
