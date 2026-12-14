@@ -8,8 +8,8 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 
 | リポジトリ | ブランチ | 最後に見たコミット | その日付 |
 |---|---|---|---|
-| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `90f1b71` | 2026-12-14 |
-| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `38d0aba` | 2026-12-14 |
+| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `90f1b71` | 2026-12-15 |
+| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `bf91472` | 2026-12-15 |
 
 ## 確かめ方（毎朝の手順）
 
@@ -33,6 +33,18 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 ## 記録
 
 新しい日を上に足す。
+
+### 2026-12-15
+
+- KOGUMA.MkIIl：変更なし（`90f1b71` のまま）
+- ToraNeko.Mk3 `38d0aba..bf91472`（13 コミットとマージ）
+  - **取り込む**
+    - `511d76c`・`a65872e`・`95c24f6`・`c785afc`：全体の見直し（2026-12-13）で見つかった不具合の直し。KOGUMA.Mk3.1 にもほぼそのまま残っている（横の壁の補正の D、前壁合わせの摩擦、まん中での前の壁のしきい値、壁切れ、スタートの北の壁、SPI の待ち 1ms、故障のときのモーター、道がないときの 5 区画戻し）。12-08 の不具合の直しと一緒に、いちばん先に入れる
+    - `644d5a1`：向きを戻すのを目標の向きで見る（11-25 に足した「目標の向き」と一緒に）
+  - **様子を見る**
+    - `0448f1e`・`7f09915`・`b256807`・`efeffa3`：探索の時間の上限（16×16 は 3 分）で、スタートへ帰る
+    - `35a98fd`：`tools/turn_shape.py`（ターンの形と、曲がれるいちばん速い速さ）
+  - **関係ない**：`a6d3dd2` 全面探索で行き止まりを塞ぐ（KOGUMA.Mk3.1 の全面探索は KOGUMA.MkIIl のやり方で、行き止まりを塞ぐのはもうある）、`fb10212` ToraNeko のモード0 の番号、`edc4ed6` ToraNeko のモード6 No.2 の距離
 
 ### 2026-12-14
 

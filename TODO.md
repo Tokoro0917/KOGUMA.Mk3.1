@@ -44,6 +44,15 @@ KOGUMA.MkIIl の学生大会（2026-11-21〜22）までは、作者の実機の�
   - `sys/ui.c`：スタート待ちで、前に壁があって手と読んだときも、スイッチを押して離せば進めるようにする（今は機体を持ち上げるまで止まったまま）
   - `sys/turn_test.c` の「組を選ぶ前にターンの速さを読む」不具合は、KOGUMA.Mk3.1 では組を選んでから読んでいるので、ない
   - test_trajectory・test_flash などに、ToraNeko と同じテストを足す。ビルドと PC テストを通す
+- [ ] **（不具合の直し。上と一緒に）ToraNeko.Mk3 の全体の見直し（2026-12-13）で見つかった不具合**（ToraNeko.Mk3 `511d76c`・`a65872e`・`95c24f6`・`c785afc`）。これも KOGUMA.Mk3.1 にほぼそのまま残っている
+  - `ctrl/control.c`：横の壁の補正で、ターンのあとの最初の周期に D（微分）の分が上限まで振り切れる → 直進でないあいだは、ずれを測り直す
+  - `ctrl/control.c`：前壁合わせで、目標の速さが 0 のまわりで符号を変えるたびに摩擦の分が ± で入れ替わる → 目標の速さが 2mm/s より小さいときは摩擦の分を足さない
+  - `ctrl/wall_ctrl.c`：区画のまん中で止まって前の壁を見るときに、入口用のしきい値を使っていて、前が開いていても「壁あり」になることがある（そのまま前壁合わせをして向きがずれる）→ まん中用のしきい値と `wall_ctrl_has_wall_front_at_center()` を足す。KOGUMA のまん中用の値は、KOGUMA.MkIIl のログか実機（モード5 No.2）で決める
+  - `ctrl/run.c`：壁切れで直しきれなかった分を、思っている位置からずらさない
+  - `maze/maze_map.c`：スタート区画の北の壁は、読み間違えても「なし」のままにする（帰りに 1 回読み間違えると、スタートへの道がなくなる）。test_maze に足す
+  - `drv/encoder.c`・`drv/imu.c`：SPI の待ちの上限を 1 → 2ms（1ms の区切りをまたぐだけで失敗する。KOGUMA.Mk3.1 も 1ms）
+  - `Core/Src/stm32f4xx_it.c`・`main.c` の USER CODE 欄：HardFault・Error_Handler で止まるときに、モーターと吸引ファンを止める（タイマーを初期化したあとだけ）
+  - `sys/explore.c`：探索で道がなくなって止まったときも、RAM の迷路の最後の 5 区画を戻す（保存はしない）
 - [ ] ジャイロの倍率の補正（モード6 の空いている番号。手で 10 回転させて測り、`config/robot_params.h` の GYRO_SCALE に入れる。ToraNeko.Mk3 `9eb749d`、もとは KOGUMA-Mk4）→ `drv/imu.c`・`sys/adjust.c`・`sys/mode.c`・README・MODES.md・test_mode。ステップ4（IMU）の実機の確かめで使える。手で回したあいだの左右のタイヤの距離と、そこから出したトレッド幅も一緒に出す（ToraNeko.Mk3 `19bc175`。ToraNeko は走行ログで、ターン中の「左右の速さの差 ÷ トレッド」がジャイロの 1.47 倍あった）。ToraNeko の実機では 1.00397（0.39% 少なく読んでいた。`3c76bfe`）
 - [ ] 大回り・斜めのターンを始めるときに、目標の向きの迷路の向き（45° ごと）からのずれを曲がる角度から引く（5° まで。走行ログに左右のタイヤの速さ v_L・v_R も足す。ToraNeko.Mk3 `06569d5`、もとは KOGUMA-Mk4。ToraNeko は大会でターンが続くところで柱に当たった）→ `ctrl/run.c` の `fast_turn()`、`ctrl/control.c`、`config/turn_params.h`、`sys/log.c`。下の「目標の向き」（`723baee`）を先に入れてから。**ターンの前距離・後距離を実機で合わせる（モード3）より前に入れる**：ToraNeko は向きの制御を変えたあと、前に合わせたターンの値が合わなくなり、全部 0 から合わせ直した（`c65fd68`）
 - [ ] 2026-11-08 の基準より前の変更は、移植のときに最新のコードを持ってくるので、ここには書かない（[docs/reference_sync.md](docs/reference_sync.md) の 2026-11-08 の記録に、最初から入れるものを並べた）
@@ -55,11 +64,13 @@ KOGUMA.MkIIl の学生大会（2026-11-21〜22）までは、作者の実機の�
 - [ ] 長い直進のテスト（16 区画）を足して、タイヤの直径を長い距離で合わせる（ToraNeko.Mk3 `f8e0c93`・`7d9b8da`・`988f979`。ToraNeko は大会の会場の 1360mm で約 36mm〈2.6%〉手前に止まり、タイヤの直径を 15.05 → 14.65mm に直した。横の壁に沿う補正を入れて走る）→ `sys/adjust.c`（今の直進のテスト〈564mm〉を `run_straight_test(距離)` にまとめ、24 + 15 × 180 = 2724mm を足す）、`sys/mode.c`・README・MODES.md・test_mode。KOGUMA.Mk3.1 の TIRE_DIAMETER_MM（23.42mm）を実機で合わせるときに使う（残っている作業の 1 つ）
 
 - [ ] Mk3 の回路図で確かめたことを、コードのコメントと .ioc に入れる（KOGUMA.MkIIl `90f1b71`。上の「作者にお願いすること」）→ `drv/motor.c`・`drv/fan.c`・`drv/switch.c`・`drv/wall.c`・`drv/led.c` の「回路図で確認」を、確かめた中身（MP6550GG-P、ファンは VBAT と N チャネル FET、受光 SFH 229 FA、分圧 47k/10k、S2 は 10kΩ で引き上げ）に書き換える。`KOGUMA.Mk3.1.ioc` の PA10〜PA12 の GPIO 出力を消す（どこにもつながっていない。CubeMX で生成し直す）。CUBEMX_SETUP.md・README の「回路図で確認」も直す
-- [ ] 向きの制御を「目標の向き」で持つ（スタートを 0° として走り終わるまで 1 つの値で持つ）。斜めの直進でも、柱や壁が見えないときは 45° ずらした向きへ戻す（ToraNeko.Mk3 `723baee`。作者の案）→ `ctrl/control.c/.h`、`config/ctrl_gains.h`、`sys/log.c`（走行ログに angle_target の列）、test_control・test_output。**ToraNeko の `App/ctrl/` の作りの変更なので、同じ形にする**。ターンで回り足りなかった分が、次の直進で直るようになる
+- [ ] 向きの制御を「目標の向き」で持つ（スタートを 0° として走り終わるまで 1 つの値で持つ）。斜めの直進でも、柱や壁が見えないときは 45° ずらした向きへ戻す（ToraNeko.Mk3 `723baee`。作者の案）→ `ctrl/control.c/.h`、`config/ctrl_gains.h`、`sys/log.c`（走行ログに angle_target の列）、test_control・test_output。**ToraNeko の `App/ctrl/` の作りの変更なので、同じ形にする**。ターンで回り足りなかった分が、次の直進で直るようになる。向きを戻すのも、ジャイロの向きではなく目標の向きで見る（ToraNeko.Mk3 `644d5a1`。ジャイロで見ると、角度のフィードバックが直す分と同じずれを 2 か所で直していた）
 - [ ] ターンの調整（モード3）の助走で、向きを迷路の向きに戻す（壁を見ないで戻す `control_set_heading_hold_without_walls`、斜めに置いて始める `run_fast_start_open_area`）。後距離のあとの止まるところは戻さない（ToraNeko.Mk3 `6af4ab5`・`f385408`）→ `ctrl/control.c`・`ctrl/run.c`・`sys/turn_test.c`・MODES.md。上の「目標の向き」と一緒に
 
 ### 様子を見る
 
+- [ ] 探索を始めて一定の時間（16×16 は 3 分）がたったら、スタートだけを目的地にして帰る（ToraNeko.Mk3 `0448f1e`・`7f09915`・`efeffa3`。ToraNeko は 16×16 / 32×32 をモード7 No.13 で選んで Flash に保存）→ KOGUMA はクラシックで迷路はいつも 16×16 なので、大きさを選ぶモードはいらず、`config/run_params.h` に時間を 1 つ置けばよい。`sys/explore.c`・test_maze。大会の持ち時間に合わせて、作者と時間を決めてから取り込む
+- [ ] ターンの形と、曲がれるいちばん速い速さを計算する `tools/turn_shape.py`（ToraNeko.Mk3 `35a98fd`。もとは KOGUMA MK4 の `docs/calc/t24_turn_shape.py`）→ KOGUMA.Mk3.1 の組 2000・2400 が滑り始めの何 % かを見るのに使える。KOGUMA の機体の滑り始める加速度（吸引あり）を測ってから、クラシックの迷路と KOGUMA の値に作り直す
 - [ ] ターンを「滑りの式」でまとめて合わせる（ToraNeko.Mk3 `a6ef501`・`7df4f0b`。akiaki96 さんの Qiita「スラロームの調整」のやり方）：大回り 90°・180° を遅く走らせ（モード3 No.10〜12）、止まった位置のずれから滑りの係数を最小二乗で求め（`tools/turn_fit.py`）、7 つのターンの前距離・後距離に足す分を計算で出す → KOGUMA.Mk3.1 は組 2000・2400・1000 の 3 組 × 7 つを実機で合わせるので、手間が大きく減る見込み。ただし ToraNeko では、大回り 180° と斜め 135° は式では説明できない内側のずれ（約 6〜13mm）が残り、実機で足し直した（`2276c3e`）。ToraNeko の最短走行で使えるとわかったら、`sys/turn_test.c`・`tools/` に取り込む
 - [ ] きついターンは組 2000、ゆるいターン（大回り 90°・大回り 180°・斜め出 45°）は組 2400 で走る最短（KOGUMA.MkIIl `1c6e634`、モード1 No.14。経路は No.5 と同じ。実機では未確認）→ KOGUMA.Mk3.1 の `ctrl/run.c` に「混ぜた組」を足し（ターンごとに組 2000・組 2400 の値を選ぶ。ToraNeko.Mk3 の組 4〈`c998bcc`〉と同じ考え方）、`sys/shortest.c` に No. を 1 つ足す。KOGUMA.MkIIl の実機で走れたら取り込む
 - [ ] KOGUMA.MkIIl の組 2400 の最短は「走り出しの V90 で右の壁に当たる。大会では使わない」（KOGUMA.MkIIl `7a93653` の README）→ KOGUMA.Mk3.1 の最短 No.3・No.8・No.9（組 2400）も、同じ V90 の値（`config/turn_params.h` の V90_2400_*）を使っている。KOGUMA.MkIIl で直ったら値を写す。それまでは、実機で走らせるときは No.5（組 2000）から
