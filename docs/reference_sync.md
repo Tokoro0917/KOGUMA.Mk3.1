@@ -8,8 +8,8 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 
 | リポジトリ | ブランチ | 最後に見たコミット | その日付 |
 |---|---|---|---|
-| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `90f1b71` | 2026-12-16 |
-| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `aeaebb9` | 2026-12-16 |
+| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `90f1b71` | 2026-12-17 |
+| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `8d38597` | 2026-12-17 |
 
 ## 確かめ方（毎朝の手順）
 
@@ -33,6 +33,16 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 ## 記録
 
 新しい日を上に足す。
+
+### 2026-12-17
+
+- KOGUMA.MkIIl：変更なし（`90f1b71` のまま）
+- ToraNeko.Mk3 `aeaebb9..8d38597`（11 コミットとマージ）
+  - **取り込む**
+    - `17db262`：壁の端どうしの間隔からタイヤの直径の目安を出す・ターンの調整に右の大回り（長い直進のテストの項目に書き足し、右の大回りは新しい項目）
+    - メモ（`e8123d9`）：タイヤの直径を直したら、壁切れの「端から境目まで」も合わせ直す
+  - **様子を見る**：ビューアで走行ログを迷路の上に線で出す・仮想の走行（`af7ca5d`・`5e58b10`・`473ac08`・`3f194ef`・`436571a`・`e222718`・`e4f4b7c`・`b806e79`・`11c6df0`）
+  - **関係ない**：ToraNeko の壁切れの値（37.7・40.5mm、柱 34.0mm）
 
 ### 2026-12-16
 
