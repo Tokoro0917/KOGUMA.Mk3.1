@@ -10,7 +10,7 @@ KOGUMA.MkIIl の学生大会（2026-11-21〜22）までは、作者の実機の�
 - [ ] （急がない）CubeMX で `KOGUMA.Mk3.1.ioc` を開いて、エラーなく開けるか・生成したコードが変わらないかを確かめる（手順は [software/main-controller/CUBEMX_SETUP.md](software/main-controller/CUBEMX_SETUP.md) の 1-2）
 - [ ] **ステップ1〜7 を実機で確かめる**（書き込むと KOGUMA.MkIIl の大会用のファームウェアは消えるので、確かめたら書き戻す。手順は [software/main-controller/README.md](software/main-controller/README.md) の「ステップ1〜7の確かめ方」）
 - [ ] **メイン基板の回路図**（PDF でよい）を `hardware/` に置く。とくに知りたいこと：PA10〜PA12 の用途、モータードライバの型番と TIM3 CH1〜4 のつながり、壁センサの受光と ADC チャンネル・発光の組の対応、電池の分圧の抵抗（[hardware/README.md](hardware/README.md)）
-  - 2026-11-25：KOGUMA.MkIIl に KOGUMA Mk3 の回路図・基板（KiCad）と STEP が入った（`hardware/ecad/`・`hardware/KOGUMA.Mk3.step`。`90f1b71`）。基板データでマイコンの 64 ピンのつながりを読み、[software/main-controller/PIN_REQUIREMENTS.md](software/main-controller/PIN_REQUIREMENTS.md) の「回路図」の列に書いた。**全部、今のファームウェアのとおり**。知りたかったことの答え：PA10〜PA12 はどこにもつながっていない、モータードライバは MP6550GG-P（PC6・PC7 が左、PC8・PC9 が右）、受光と ADC・発光の組は `drv/wall.c` のとおり、電池の分圧は 47kΩ / 10kΩ。残り：KOGUMA.Mk3.1 の `hardware/kicad/KOGUMA.Mk3/` にも置くか（作者に聞く）
+  - 2026-11-25：KOGUMA.MkIIl に KOGUMA Mk3（今の機体 MkⅢ。KOGUMA.Mk3.1 が書き直している機体そのもの。2026-12-18 に KOGUMA.MkIIl `6c44832` で「次の機体」から訂正）の回路図・基板（KiCad）と STEP が入った（`hardware/ecad/`・`hardware/KOGUMA.Mk3.step`。`90f1b71`）。基板データでマイコンの 64 ピンのつながりを読み、[software/main-controller/PIN_REQUIREMENTS.md](software/main-controller/PIN_REQUIREMENTS.md) の「回路図」の列に書いた。**全部、今のファームウェアのとおり**。知りたかったことの答え：PA10〜PA12 はどこにもつながっていない、モータードライバは MP6550GG-P（PC6・PC7 が左、PC8・PC9 が右）、受光と ADC・発光の組は `drv/wall.c` のとおり、電池の分圧は 47kΩ / 10kΩ。残り：KOGUMA.Mk3.1 の `hardware/kicad/KOGUMA.Mk3/` にも置くか（作者に聞く）
 - [x] PC とのシリアルに何を使っているか → STLINK-V3 の仮想 COM ポート。921600bps にする（2026-11-08）
 - [x] 決定事項の案と KOGUMA_PORTING.md の B の案を決める → 2026-11-08 のアンケートで決まった（下の「記録」）
 
@@ -35,6 +35,12 @@ KOGUMA.MkIIl の学生大会（2026-11-21〜22）までは、作者の実機の�
 
 ### 取り込む
 
+- [ ] **ギア比とエンコーダの軸の説明を直す**（KOGUMA.MkIIl `6c44832`。作者が STEP で確かめた）→ `config/robot_params.h`・`drv/encoder.h`・`ctrl/odometry.c` のコメント、`docs/overview.md`、`KOGUMA_PORTING.md`。わかったこと：
+  - 走行モーターは NFP-D0816S（直径 8mm・長さ 16mm のコアレス）。8520 は吸引ファンのモーター
+  - 走行の減速は、ピニオン 20T（モーターの軸）→ スパーギア 71T（タイヤの軸）で **3.55**
+  - エンコーダの磁石は、71T にかみ合う **41T の軸**に付いている（タイヤ 1 回転で 71/41 ≒ 1.73 回転）。KOGUMA.MkIIl の GEARRATIO 1.7073 は走行の減速比ではなく、**エンコーダの軸とタイヤの軸の比**にあたる（歯数からは 1.7317 で 1.4% ずれているが、タイヤの直径を走らせて合わせてあるので、距離は合っている。正しい比で計算し直したタイヤの直径は約 23.75mm）
+  - KOGUMA.Mk3.1 のコメント・overview は「磁石はモーターの軸にあると思われる」「モーターの軸が何回まわるとタイヤが 1 回まわるか」と書いていて、まちがい。距離の計算そのもの（8192 × 1.7073 カウントでタイヤ 1 回転）は KOGUMA.MkIIl と同じなので、走る距離は変わらない
+  - `config/ctrl_gains.h` の FF の値を KOGUMA.MkIIl の KT・KE から換算したところで、1.7073 を走行の減速比として使っていないか確かめる（KOGUMA.MkIIl の `docs/next_robot.md` も同じ見直しが要ると書いている）。モーターの定数のテスト（下）で測り直すまでの仮の値
 - [ ] **（不具合の直し。いちばん先に）ToraNeko.Mk3 のレビューで見つかった不具合**（ToraNeko.Mk3 `9e06ced`・`ef51e82`・`9dc7c3a`・`e6d445b`）。KOGUMA.Mk3.1 は ToraNeko.Mk3 の `ecd8e10` をもとにしているので、**同じ不具合がある**（2026-12-08 にコードで確かめた）
   - `ctrl/trajectory.c`：動きを始めるあいだ・`trajectory_add_distance()` のあいだ、割り込みを止める（`drv/irq.c/.h` を足す）。止めないと、スラロームを始めるときに「種類はスラローム、速さは前の直進の速さ」を 1 周期だけ読み、大きく回す目標になる（KOGUMA は吸引のスラロームが 1640deg/s と速いので、ToraNeko より危ない）。減速の残りが負のときに平方根の中を負にしない
   - `drv/timebase.c`：`timebase_wait_ms()` を SysTick の数で待つ（`HAL_Delay()` は 1ms 足すので、1ms ごとに 1000 回測るところ〈センサ値の記録 モード5 No.2・ノイズのテスト No.8〉が、1 秒のはずが約 2 秒かかる）

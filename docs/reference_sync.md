@@ -8,8 +8,8 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 
 | リポジトリ | ブランチ | 最後に見たコミット | その日付 |
 |---|---|---|---|
-| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `90f1b71` | 2026-12-17 |
-| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `8d38597` | 2026-12-17 |
+| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `bb0ae48` | 2026-12-18 |
+| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `8d38597` | 2026-12-18 |
 
 ## 確かめ方（毎朝の手順）
 
@@ -33,6 +33,13 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 ## 記録
 
 新しい日を上に足す。
+
+### 2026-12-18
+
+- KOGUMA.MkIIl `90f1b71..bb0ae48`（3 コミットとマージ）
+  - **取り込む**：`6c44832` `hardware/` の STEP・KiCad は「次の機体」ではなく**今の機体 MkⅢ**（KOGUMA.Mk3.1 が書き直している機体そのもの）のもの、と訂正。STEP で確かめた、走行モーター NFP-D0816S、走行の減速 20T → 71T（3.55）、エンコーダは 41T の軸で GEARRATIO 1.7073 はエンコーダの軸とタイヤの軸の比、を KOGUMA.Mk3.1 のコメント・overview の直しとして TODO.md に足した。11-25 に基板データで確かめたピン割り当ては、同じ機体の基板なので、そのまま正しい
+  - **関係ない**：`f4a932c`・`c57aaec` ブログの下書き（Advent Calendar 2026）
+- ToraNeko.Mk3：変更なし（`8d38597` のまま）
 
 ### 2026-12-17
 
@@ -157,7 +164,7 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 ### 2026-11-25
 
 - KOGUMA.MkIIl `02223ed..90f1b71`（3 コミット）
-  - **取り込む**：`5473f0a`・`f64aa9a`・`90f1b71` 次の機体 KOGUMA Mk3 の STEP と、回路図・基板（KiCad 9.0）。作者が「`hardware/ecad/` は Mk3 の基板」と確かめた。マイコンは STM32F446RET6U のまま。基板データ（`.kicad_pcb`）でマイコンの 64 ピンのつながりを読み、`software/main-controller/PIN_REQUIREMENTS.md` の「回路図」の列に書いた（**全部、今のファームウェアのとおり**。PA10〜PA12 はどこにもつながっていない）。コードのコメント・.ioc に入れるのは TODO.md の「取り込む」
+  - **取り込む**：`5473f0a`・`f64aa9a`・`90f1b71` 次の機体（→ 2026-12-18 に、今の機体 MkⅢ のものと訂正された）KOGUMA Mk3 の STEP と、回路図・基板（KiCad 9.0）。作者が「`hardware/ecad/` は Mk3 の基板」と確かめた。マイコンは STM32F446RET6U のまま。基板データ（`.kicad_pcb`）でマイコンの 64 ピンのつながりを読み、`software/main-controller/PIN_REQUIREMENTS.md` の「回路図」の列に書いた（**全部、今のファームウェアのとおり**。PA10〜PA12 はどこにもつながっていない）。コードのコメント・.ioc に入れるのは TODO.md の「取り込む」
   - メモ：KOGUMA.MkIIl の README では、基板の `gerber/` は古い版（2025-05）なので、発注前に作り直す、とある。モータードライバ MP6550 の電流の出力（ISEN）はマイコンにつながっていない（ToraNeko.Mk3 の「次の基板で電流を測る」は、Mk3 の基板でもできない）
 - ToraNeko.Mk3 `2be7ea3..e5c32bc`（4 コミットとマージ）
   - **取り込む**
