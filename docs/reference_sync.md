@@ -8,8 +8,8 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 
 | リポジトリ | ブランチ | 最後に見たコミット | その日付 |
 |---|---|---|---|
-| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `bb0ae48` | 2026-12-20 |
-| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `86f9c8d` | 2026-12-20 |
+| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `bb0ae48` | 2026-12-21 |
+| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `86f9c8d` | 2026-12-21 |
 
 ## 確かめ方（毎朝の手順）
 
@@ -33,6 +33,10 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 ## 記録
 
 新しい日を上に足す。
+
+### 2026-12-21
+
+- 変更なし（KOGUMA.MkIIl `master` は `bb0ae48`、ToraNeko.Mk3 `main` は `86f9c8d` のまま）。TODO.md に足すものはない（2026-11-11〜12-20 に足した「取り込む」は、作者の返事待ち）
 
 ### 2026-12-20
 
