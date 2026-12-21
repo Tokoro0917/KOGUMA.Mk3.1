@@ -8,8 +8,8 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 
 | リポジトリ | ブランチ | 最後に見たコミット | その日付 |
 |---|---|---|---|
-| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `bb0ae48` | 2026-12-21 |
-| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `86f9c8d` | 2026-12-21 |
+| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `bb0ae48` | 2026-12-22 |
+| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `5b3f5a5` | 2026-12-22 |
 
 ## 確かめ方（毎朝の手順）
 
@@ -33,6 +33,11 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 ## 記録
 
 新しい日を上に足す。
+
+### 2026-12-22
+
+- KOGUMA.MkIIl：変更なし（`bb0ae48` のまま）
+- ToraNeko.Mk3 `86f9c8d..5b3f5a5`（1 コミットとマージ）：`864a192` 大会（12-21）のログだけ → **関係ない**。メモ：組 3 で大回り 180° が 5 回続くところで、1 回ごとに進む側へ約 5mm ずつずれて壁に当たった。ToraNeko の大回り 180° は滑りの式で説明できない内側のずれがあった（12-09・12-19 の記録）。KOGUMA.Mk3.1 で大回り 180° を合わせるときも、続けて曲がったときのずれを見る
 
 ### 2026-12-21
 
