@@ -8,8 +8,8 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 
 | リポジトリ | ブランチ | 最後に見たコミット | その日付 |
 |---|---|---|---|
-| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `bb0ae48` | 2026-12-22 |
-| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `5b3f5a5` | 2026-12-22 |
+| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `bb0ae48` | 2026-12-23 |
+| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `2ef0fe7` | 2026-12-23 |
 
 ## 確かめ方（毎朝の手順）
 
@@ -33,6 +33,14 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 ## 記録
 
 新しい日を上に足す。
+
+### 2026-12-23
+
+- KOGUMA.MkIIl：変更なし（`bb0ae48` のまま）
+- ToraNeko.Mk3 `5b3f5a5..2ef0fe7`（8 コミットとマージ）
+  - **取り込む**：`d1760ff` ターンの値を、作者が書きかえる表 `config/turn_tuning.h` にまとめる。`f98579f` PC テストを 12-19 の「斜めの補正のあいだは向きを戻さない」に合わせる（目標の向きの項目に書き足した）
+  - **様子を見る**：`ce40984`・`c96ccde`・`6290d6f`・`af93fba`「ロバストな走り方」（探索で前の壁を読み直す、後距離を横のずれで変える）、`cf9dd83` ターンが続くときに後距離で速さを変える
+  - **取り下げ**：`c399ad1` ToraNeko は作者が「右のターンは要らない」とモード3 の右の大回りを消した。12-17 に足した KOGUMA.Mk3.1 の「右の大回り」の項目を取り下げた
 
 ### 2026-12-22
 
