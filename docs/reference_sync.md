@@ -8,8 +8,8 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 
 | リポジトリ | ブランチ | 最後に見たコミット | その日付 |
 |---|---|---|---|
-| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `bb0ae48` | 2026-12-23 |
-| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `2ef0fe7` | 2026-12-23 |
+| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `f4ea917` | 2026-12-24 |
+| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `6a034f3` | 2026-12-24 |
 
 ## 確かめ方（毎朝の手順）
 
@@ -33,6 +33,12 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 ## 記録
 
 新しい日を上に足す。
+
+### 2026-12-24
+
+- KOGUMA.MkIIl `bb0ae48..f4ea917`（4 コミットとマージ）：`c7022c0`・`46ee5b9`・`d283099` ブログの下書き（カーボンフレームの発注など）→ **関係ない**
+- ToraNeko.Mk3 `2ef0fe7..6a034f3`（1 コミットとマージ）
+  - **様子を見る**：`1b7ea92` ターンの前距離を横センサの目印で直す仕組みを作り直す、と決めたメモ（`TURN_PRE_PLAN.md`。コードはまだ）。12-20 に「取り込む」へ移した項目に書き足し、作り直したものができてから取り込むことにした
 
 ### 2026-12-23
 
