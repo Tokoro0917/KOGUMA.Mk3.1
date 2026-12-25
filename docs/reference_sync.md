@@ -8,8 +8,8 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 
 | リポジトリ | ブランチ | 最後に見たコミット | その日付 |
 |---|---|---|---|
-| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `f4ea917` | 2026-12-25 |
-| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `6a034f3` | 2026-12-25 |
+| [Tokoro0917/KOGUMA.MkIIl](https://github.com/Tokoro0917/KOGUMA.MkIIl) | `master` | `f4ea917` | 2026-12-26 |
+| [Tokoro0917/ToraNeko.Mk3](https://github.com/Tokoro0917/ToraNeko.Mk3) | `main` | `f473d8d` | 2026-12-26 |
 
 ## 確かめ方（毎朝の手順）
 
@@ -33,6 +33,12 @@ KOGUMA.Mk3.1 は、2 つのリポジトリを見ながら作ります。どち�
 ## 記録
 
 新しい日を上に足す。
+
+### 2026-12-26
+
+- KOGUMA.MkIIl：変更なし（`f4ea917` のまま）
+- ToraNeko.Mk3 `6a034f3..f473d8d`（1 コミットとマージ）
+  - **様子を見る**：`2b38f91` ターンの前距離の直し方を、`TURN_PRE_PLAN.md` のとおりに作り直した（コード）。実機の最短走行での確かめはこれから。12-20・12-24 に書いた項目に書き足した
 
 ### 2026-12-25
 
